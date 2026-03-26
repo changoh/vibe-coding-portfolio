@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>어닝시즌 — 미국 증시</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="#" class="site-header__logo">어닝시즌</a>
+      <div class="site-header__search-wrap">
+        <input type="search" class="site-header__search" placeholder="미국 기업 검색" aria-label="미국 기업 검색" />
+      </div>
+      <div class="site-header__actions">
+        <button type="button" class="icon-btn" aria-label="검색">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <button type="button" class="icon-btn" aria-label="메뉴">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ticker" aria-live="polite">
+    <div class="ticker__marquee">
+      <div class="ticker__track" id="ticker-track">
+        <span class="ticker__item"><strong>AAPL</strong> <span class="ticker__up">+1.24%</span></span>
+        <span class="ticker__item"><strong>GOOGL</strong> <span class="ticker__up">+0.82%</span></span>
+        <span class="ticker__item"><strong>MSFT</strong> <span class="ticker__down">-0.35%</span></span>
+        <span class="ticker__item"><strong>NVDA</strong> <span class="ticker__up">+2.11%</span></span>
+        <span class="ticker__item"><strong>AMZN</strong> <span class="ticker__up">+0.56%</span></span>
+        <span class="ticker__item"><strong>META</strong> <span class="ticker__down">-0.91%</span></span>
+        <span class="ticker__item"><strong>TSLA</strong> <span class="ticker__up">+3.02%</span></span>
+        <span class="ticker__item"><strong>SPY</strong> <span class="ticker__up">+0.42%</span></span>
+      </div>
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="main-grid">
+      <section class="card card--news" aria-labelledby="news-heading">
+        <div class="card__head">
+          <h2 id="news-heading" class="card__title card__title--dot">미국 증시 뉴스</h2>
+          <a href="#" class="card__more">더보기 &gt;</a>
+        </div>
+        <ul class="news-list">
+          <li class="news-list__item">
+            <span class="news-list__bullet" aria-hidden="true"></span>
+            <div class="news-list__body">
+              <span class="news-list__meta">34일 전 · <span class="ticker-tag">SO</span></span>
+              <p class="news-list__headline">소매주 실적 발표 전 시장 관심 집중</p>
+            </div>
+            <div class="logo-circle logo-circle--sm" style="--logo-bg:#e8e8e8;--logo-fg:#333">SO</div>
+          </li>
+          <li class="news-list__item">
+            <span class="news-list__bullet" aria-hidden="true"></span>
+            <div class="news-list__body">
+              <span class="news-list__meta">12일 전 · <span class="ticker-tag">JNJ</span></span>
+              <p class="news-list__headline">헬스케어 섹터 배당 매력 부각</p>
+            </div>
+            <div class="logo-circle logo-circle--sm" style="--logo-bg:#c41e3a;--logo-fg:#fff">J</div>
+          </li>
+          <li class="news-list__item">
+            <span class="news-list__bullet" aria-hidden="true"></span>
+            <div class="news-list__body">
+              <span class="news-list__meta">5일 전 · <span class="ticker-tag">AMZN</span></span>
+              <p class="news-list__headline">클라우드 성장률 시장 기대치 상회</p>
+            </div>
+            <div class="logo-circle logo-circle--sm" style="--logo-bg:#ff9900;--logo-fg:#111">a</div>
+          </li>
+          <li class="news-list__item">
+            <span class="news-list__bullet" aria-hidden="true"></span>
+            <div class="news-list__body">
+              <span class="news-list__meta">2일 전 · <span class="ticker-tag">MSFT</span></span>
+              <p class="news-list__headline">AI 투자 확대에 따른 실적 전망 상향</p>
+            </div>
+            <div class="logo-circle logo-circle--sm" style="--logo-bg:#00a4ef;--logo-fg:#fff">⊞</div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card card--earnings" aria-labelledby="earnings-heading">
+        <div class="card__head">
+          <h2 id="earnings-heading" class="card__title card__title--calendar">오늘의 실적</h2>
+        </div>
+        <div class="earnings-tabs" role="tablist">
+          <button type="button" class="earnings-tabs__btn is-active" role="tab" aria-selected="true" aria-controls="panel-earnings-1" id="tab-earnings-1" data-panel="panel-earnings-1">03/26 (목)</button>
+          <button type="button" class="earnings-tabs__btn" role="tab" aria-selected="false" aria-controls="panel-earnings-2" id="tab-earnings-2" data-panel="panel-earnings-2">03/27 (금)</button>
+        </div>
+        <div id="panel-earnings-1" class="earnings-panels" role="tabpanel" aria-labelledby="tab-earnings-1">
+          <div class="earnings-grid">
+            <div class="earnings-cell"><div class="logo-circle" style="--logo-bg:#111;--logo-fg:#fff">NKE</div><span class="earnings-cell__name">나이키</span></div>
+            <div class="earnings-cell"><div class="logo-circle" style="--logo-bg:#003087;--logo-fg:#fff">FDX</div><span class="earnings-cell__name">페덱스</span></div>
+            <div class="earnings-cell"><div class="logo-circle" style="--logo-bg:#e31837;--logo-fg:#fff">WBA</div><span class="earnings-cell__name">월그린스</span></div>
+            <div class="earnings-cell"><div class="logo-circle" style="--logo-bg:#0071ce;--logo-fg:#fff">CCL</div><span class="earnings-cell__name">카니발</span></div>
+            <div class="earnings-cell"><div class="logo-circle" style="--logo-bg:#6b2d5c;--logo-fg:#fff">MU</div><span class="earnings-cell__name">마이크론</span></div>
+            <div class="earnings-cell"><div class="logo-circle" style="--logo-bg:#1a1a2e;--logo-fg:#fff">BB</div><span class="earnings-cell__name">블랙베리</span></div>
+          </div>
+        </div>
+        <div id="panel-earnings-2" class="earnings-panels" role="tabpanel" aria-labelledby="tab-earnings-2" hidden>
+          <div class="earnings-grid">
+            <div class="earnings-cell"><div class="logo-circle" style="--logo-bg:#00529b;--logo-fg:#fff">BA</div><span class="earnings-cell__name">보잉</span></div>
+            <div class="earnings-cell"><div class="logo-circle" style="--logo-bg:#c41230;--logo-fg:#fff">COST</div><span class="earnings-cell__name">코스트코</span></div>
+            <div class="earnings-cell"><div class="logo-circle" style="--logo-bg:#004c97;--logo-fg:#fff">GE</div><span class="earnings-cell__name">GE</span></div>
+            <div class="earnings-cell"><div class="logo-circle" style="--logo-bg:#e20074;--logo-fg:#fff">TMUS</div><span class="earnings-cell__name">T모바일</span></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn--primary btn--block">일정 더 보기</button>
+      </section>
+
+      <section class="card card--eco" aria-labelledby="eco-heading">
+        <div class="card__head">
+          <h2 id="eco-heading" class="card__title card__title--doc">주요 경제지표 일정</h2>
+        </div>
+        <ul class="eco-list">
+          <li class="eco-list__row">
+            <span class="eco-list__when">03/28 토 23:00</span>
+            <span class="badge badge--eco">경제</span>
+            <span class="eco-list__name">미시간대 소비자심리지수</span>
+          </li>
+          <li class="eco-list__row">
+            <span class="eco-list__when">03/29 일 21:30</span>
+            <span class="badge badge--eco">경제</span>
+            <span class="eco-list__name">개인소비지출(PCE)</span>
+          </li>
+          <li class="eco-list__row">
+            <span class="eco-list__when">03/30 월 22:00</span>
+            <span class="badge badge--eco">경제</span>
+            <span class="eco-list__name">주택가격지수</span>
+          </li>
+        </ul>
+        <a href="#" class="card__link-foot">전체 일정 보기</a>
+      </section>
+
+      <section class="card card--mcap" aria-labelledby="mcap-heading">
+        <div class="card__head">
+          <h2 id="mcap-heading" class="card__title card__title--crown">시가총액 TOP 10</h2>
+        </div>
+        <div class="podium">
+          <div class="podium__item podium__item--2">
+            <span class="podium__rank">2</span>
+            <div class="logo-circle logo-circle--lg" style="--logo-bg:#a2aaad;--logo-fg:#fff">A</div>
+            <div class="podium__ticker">AAPL</div>
+            <div class="podium__price">$198.42</div>
+            <div class="podium__chg ticker__up">+0.82%</div>
+          </div>
+          <div class="podium__item podium__item--1">
+            <span class="podium__rank">1</span>
+            <div class="logo-circle logo-circle--xl" style="--logo-bg:#76b900;--logo-fg:#111">N</div>
+            <div class="podium__ticker">NVDA</div>
+            <div class="podium__price">$924.10</div>
+            <div class="podium__chg ticker__up">+2.11%</div>
+          </div>
+          <div class="podium__item podium__item--3">
+            <span class="podium__rank">3</span>
+            <div class="logo-circle logo-circle--lg" style="--logo-bg:#4285f4;--logo-fg:#fff">G</div>
+            <div class="podium__ticker">GOOGL</div>
+            <div class="podium__price">$178.90</div>
+            <div class="podium__chg ticker__down">-0.12%</div>
+          </div>
+        </div>
+        <ol class="mcap-list" start="4">
+          <li class="mcap-list__row">
+            <span class="mcap-list__rank">4</span>
+            <div class="logo-circle logo-circle--xs" style="--logo-bg:#00a4ef;--logo-fg:#fff">⊞</div>
+            <div class="mcap-list__info">
+              <span class="mcap-list__sym">MSFT</span>
+              <span class="mcap-list__nm">마이크로소프트</span>
+            </div>
+            <span class="mcap-list__cap">$3.12T</span>
+            <span class="mcap-list__chg ticker__up">+0.35%</span>
+          </li>
+          <li class="mcap-list__row">
+            <span class="mcap-list__rank">5</span>
+            <div class="logo-circle logo-circle--xs" style="--logo-bg:#ff9900;--logo-fg:#111">a</div>
+            <div class="mcap-list__info">
+              <span class="mcap-list__sym">AMZN</span>
+              <span class="mcap-list__nm">아마존</span>
+            </div>
+            <span class="mcap-list__cap">$1.95T</span>
+            <span class="mcap-list__chg ticker__up">+0.56%</span>
+          </li>
+          <li class="mcap-list__row">
+            <span class="mcap-list__rank">6</span>
+            <div class="logo-circle logo-circle--xs" style="--logo-bg:#0668E1;--logo-fg:#fff">f</div>
+            <div class="mcap-list__info">
+              <span class="mcap-list__sym">META</span>
+              <span class="mcap-list__nm">메타</span>
+            </div>
+            <span class="mcap-list__cap">$1.42T</span>
+            <span class="mcap-list__chg ticker__down">-0.91%</span>
+          </li>
+          <li class="mcap-list__row">
+            <span class="mcap-list__rank">7</span>
+            <div class="logo-circle logo-circle--xs" style="--logo-bg:#cc0000;--logo-fg:#fff">BRK</div>
+            <div class="mcap-list__info">
+              <span class="mcap-list__sym">BRK.B</span>
+              <span class="mcap-list__nm">버크셔 해서웨이</span>
+            </div>
+            <span class="mcap-list__cap">$980B</span>
+            <span class="mcap-list__chg ticker__up">+0.21%</span>
+          </li>
+          <li class="mcap-list__row">
+            <span class="mcap-list__rank">8</span>
+            <div class="logo-circle logo-circle--xs" style="--logo-bg:#e31837;--logo-fg:#fff">J</div>
+            <div class="mcap-list__info">
+              <span class="mcap-list__sym">JNJ</span>
+              <span class="mcap-list__nm">존슨앤존슨</span>
+            </div>
+            <span class="mcap-list__cap">$380B</span>
+            <span class="mcap-list__chg ticker__down">-0.08%</span>
+          </li>
+          <li class="mcap-list__row">
+            <span class="mcap-list__rank">9</span>
+            <div class="logo-circle logo-circle--xs" style="--logo-bg:#003087;--logo-fg:#fff">V</div>
+            <div class="mcap-list__info">
+              <span class="mcap-list__sym">V</span>
+              <span class="mcap-list__nm">비자</span>
+            </div>
+            <span class="mcap-list__cap">$560B</span>
+            <span class="mcap-list__chg ticker__up">+0.44%</span>
+          </li>
+          <li class="mcap-list__row">
+            <span class="mcap-list__rank">10</span>
+            <div class="logo-circle logo-circle--xs" style="--logo-bg:#1434A4;--logo-fg:#fff">U</div>
+            <div class="mcap-list__info">
+              <span class="mcap-list__sym">UNH</span>
+              <span class="mcap-list__nm">유나이티드헬스</span>
+            </div>
+            <span class="mcap-list__cap">$450B</span>
+            <span class="mcap-list__chg ticker__up">+0.15%</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="card card--portfolio" aria-labelledby="portfolio-heading">
+        <div class="card__head">
+          <h2 id="portfolio-heading" class="card__title card__title--user">포트폴리오</h2>
+        </div>
+        <div class="portfolio-scroll">
+          <article class="portfolio-card">
+            <div class="portfolio-card__avatar" style="--av-bg:#c9a227">WB</div>
+            <h3 class="portfolio-card__name">워렌 버핏</h3>
+            <p class="portfolio-card__desc">가치투자 · 장기 보유</p>
+          </article>
+          <article class="portfolio-card">
+            <div class="portfolio-card__avatar" style="--av-bg:#2c5282">GS</div>
+            <h3 class="portfolio-card__name">조지 소로스</h3>
+            <p class="portfolio-card__desc">매크로 · 환헤지</p>
+          </article>
+          <article class="portfolio-card">
+            <div class="portfolio-card__avatar" style="--av-bg:#276749">RC</div>
+            <h3 class="portfolio-card__name">레이 달리오</h3>
+            <p class="portfolio-card__desc">올웨더 · 리스크 패리티</p>
+          </article>
+          <article class="portfolio-card">
+            <div class="portfolio-card__avatar portfolio-card__avatar--logo" style="--logo-bg:#111;--logo-fg:#fff">BRK</div>
+            <h3 class="portfolio-card__name">버크셔</h3>
+            <p class="portfolio-card__desc">복합 지주 · 보험</p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section class="card card--views" aria-labelledby="views-heading">
+      <div class="card__head">
+        <h2 id="views-heading" class="card__title card__title--eye">지난 7일 조회수 높은 종목</h2>
+        <a href="#" class="card__more">더보기 &gt;</a>
+      </div>
+      <div class="views-cols">
+        <div class="views-col">
+          <h3 class="views-col__title">전체</h3>
+          <ol class="views-list">
+            <li><span class="views-list__rank">1</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#76b900;--logo-fg:#111">N</div><span class="views-list__sym">NVDA</span><span class="views-list__nm">엔비디아</span></li>
+            <li><span class="views-list__rank">2</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#a2aaad;--logo-fg:#fff">A</div><span class="views-list__sym">AAPL</span><span class="views-list__nm">애플</span></li>
+            <li><span class="views-list__rank">3</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#4285f4;--logo-fg:#fff">G</div><span class="views-list__sym">GOOGL</span><span class="views-list__nm">알파벳</span></li>
+            <li><span class="views-list__rank">4</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#00a4ef;--logo-fg:#fff">⊞</div><span class="views-list__sym">MSFT</span><span class="views-list__nm">MS</span></li>
+            <li><span class="views-list__rank">5</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#ff9900;--logo-fg:#111">a</div><span class="views-list__sym">AMZN</span><span class="views-list__nm">아마존</span></li>
+          </ol>
+        </div>
+        <div class="views-col">
+          <h3 class="views-col__title">실적결과</h3>
+          <ol class="views-list">
+            <li><span class="views-list__rank">1</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#e31837;--logo-fg:#fff">WBA</div><span class="views-list__sym">WBA</span><span class="views-list__nm">월그린스</span></li>
+            <li><span class="views-list__rank">2</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#003087;--logo-fg:#fff">FDX</div><span class="views-list__sym">FDX</span><span class="views-list__nm">페덱스</span></li>
+            <li><span class="views-list__rank">3</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#111;--logo-fg:#fff">NKE</div><span class="views-list__sym">NKE</span><span class="views-list__nm">나이키</span></li>
+            <li><span class="views-list__rank">4</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#6b2d5c;--logo-fg:#fff">MU</div><span class="views-list__sym">MU</span><span class="views-list__nm">마이크론</span></li>
+            <li><span class="views-list__rank">5</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#0071ce;--logo-fg:#fff">CCL</div><span class="views-list__sym">CCL</span><span class="views-list__nm">카니발</span></li>
+          </ol>
+        </div>
+        <div class="views-col">
+          <h3 class="views-col__title">기업정보</h3>
+          <ol class="views-list">
+            <li><span class="views-list__rank">1</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#0668E1;--logo-fg:#fff">f</div><span class="views-list__sym">META</span><span class="views-list__nm">메타</span></li>
+            <li><span class="views-list__rank">2</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#cc0000;--logo-fg:#fff">T</div><span class="views-list__sym">TSLA</span><span class="views-list__nm">테슬라</span></li>
+            <li><span class="views-list__rank">3</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#1434A4;--logo-fg:#fff">U</div><span class="views-list__sym">UNH</span><span class="views-list__nm">유나이티드헬스</span></li>
+            <li><span class="views-list__rank">4</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#003087;--logo-fg:#fff">V</div><span class="views-list__sym">V</span><span class="views-list__nm">비자</span></li>
+            <li><span class="views-list__rank">5</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#e31837;--logo-fg:#fff">J</div><span class="views-list__sym">JNJ</span><span class="views-list__nm">J&amp;J</span></li>
+          </ol>
+        </div>
+        <div class="views-col">
+          <h3 class="views-col__title">재무현황</h3>
+          <ol class="views-list">
+            <li><span class="views-list__rank">1</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#a2aaad;--logo-fg:#fff">A</div><span class="views-list__sym">AAPL</span><span class="views-list__nm">애플</span></li>
+            <li><span class="views-list__rank">2</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#00a4ef;--logo-fg:#fff">⊞</div><span class="views-list__sym">MSFT</span><span class="views-list__nm">MS</span></li>
+            <li><span class="views-list__rank">3</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#ff9900;--logo-fg:#111">a</div><span class="views-list__sym">AMZN</span><span class="views-list__nm">아마존</span></li>
+            <li><span class="views-list__rank">4</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#76b900;--logo-fg:#111">N</div><span class="views-list__sym">NVDA</span><span class="views-list__nm">엔비디아</span></li>
+            <li><span class="views-list__rank">5</span><div class="logo-circle logo-circle--xs" style="--logo-bg:#4285f4;--logo-fg:#fff">G</div><span class="views-list__sym">GOOGL</span><span class="views-list__nm">알파벳</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/ticker.js" defer></script>
+  <script src="js/tabs.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
